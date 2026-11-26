@@ -3,6 +3,7 @@ import { OrbitControls } from "@react-three/drei"
 import { useMediaQuery } from 'react-responsive'
 import { Room } from './Room';
 import HeroLights from './HeroLights';
+import DeveloperAvatar from './DeveloperAvatar'
 
 const HeroExperience = () => {
 
@@ -33,8 +34,8 @@ const HeroExperience = () => {
                 position={[0, -3.5, 0]}
                 rotation={[0, -Math.PI / 4, 0]}
             >
-
                 <Room />
+                <DeveloperAvatar />
             </group>
         </Canvas>
     )
