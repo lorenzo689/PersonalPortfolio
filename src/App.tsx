@@ -1,10 +1,10 @@
+import Hero from "./sections/Hero.tsx";
+
 const App = () => {
     return (
-        <main>
-            <div>
-                <h1 className="text-3xl underline">Welcome to my Personal Portfolio</h1>
-            </div>
-        </main>
+        <>
+            <Hero />
+        </>
     )
 }
 export default App
