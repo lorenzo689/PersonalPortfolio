@@ -13,29 +13,31 @@ const ExperienceSection = () => {
 
   useGSAP(
     () => {
+      const timeline = sectionRef.current?.querySelector<HTMLElement>(".gradient-line");
+      const timelineTrack = sectionRef.current?.querySelector<HTMLElement>(".experience-timeline");
+
+      if (timeline && timelineTrack) {
+        gsap.fromTo(
+          timeline,
+          { scaleY: 0, transformOrigin: "top center" },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: timelineTrack,
+              start: "top center",
+              end: "bottom center",
+              scrub: true,
+            },
+          },
+        );
+      }
+
       gsap.utils
         .toArray<HTMLElement>(".exp-card-wrapper")
         .forEach((wrapper) => {
-          const timeline = wrapper.querySelector<HTMLElement>(".timeline");
           const card = wrapper.querySelector<HTMLElement>(".timeline-card");
           const text = wrapper.querySelector<HTMLElement>(".expText");
-
-          if (timeline) {
-            gsap.fromTo(
-              timeline,
-              { scaleY: 1, transformOrigin: "bottom center" },
-              {
-                scaleY: 0,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: wrapper,
-                  start: "top center",
-                  end: "bottom center",
-                  scrub: true,
-                },
-              },
-            );
-          }
 
           if (card) {
             gsap.from(card, {
@@ -75,37 +77,31 @@ const ExperienceSection = () => {
     >
       <div className="w-full h-full md:px-20 px-5">
         <TitleHeader
-          title="Professional Work Experience"
+          title="Professional & Academic Journey"
           sub="My Career Overview"
         />
 
-        <div className="mt-32 relative">
+        <div className="experience-timeline mt-32 relative">
+          <div className="timeline-wrapper">
+            <div className="gradient-line w-1 h-full" />
+          </div>
           <div className="relative z-50 xl:space-y-32 space-y-10">
             {expCards.map((card) => (
               <div key={card.title} className="exp-card-wrapper">
                 <div className="xl:w-2/6">
-                  <GlowCard card={card}>
-                    <div>
-                      <img src={card.imgPath} alt={card.title} />
-                    </div>
-                  </GlowCard>
+                  <GlowCard card={card} />
                 </div>
 
                 <div className="xl:w-4/6">
                   <div className="flex items-start">
-                    <div className="timeline-wrapper">
-                      <div className="timeline" />
-                      <div className="gradient-line w-1 h-full" />
-                    </div>
-
                     <div className="expText flex xl:gap-20 md:gap-10 gap-5 relative z-20">
                       <div className="timeline-logo">
-                        <img src={card.logoPath} alt="" />
+                        <img src={card.iconPath} alt="" />
                       </div>
                       <div>
                         <h2 className="font-semibold text-3xl">{card.title}</h2>
                         <p className="my-5 text-white-50">{card.date}</p>
-                        <p className="text-blue-50 italic">Responsibilities</p>
+                        <p className="text-blue-50 italic">{card.focusLabel}</p>
                         <ul className="list-disc ms-5 mt-5 flex flex-col gap-5 text-white-50">
                           {card.responsibilities.map((responsibility) => (
                             <li key={responsibility} className="text-lg">
@@ -113,6 +109,7 @@ const ExperienceSection = () => {
                             </li>
                           ))}
                         </ul>
+                        <p className="text-white-50 mt-5">{card.technologies}</p>
                       </div>
                     </div>
                   </div>

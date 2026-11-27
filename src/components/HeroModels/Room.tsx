@@ -59,10 +59,20 @@ export function Room(props: ThreeElements["group"]) {
             />
             <mesh geometry={nodes.body1_blinn1_0.geometry} material={bodyMaterial} />
             <mesh geometry={nodes.cabin_blinn1_0.geometry} material={tableMaterial} />
-            <mesh
-                geometry={nodes.chair_body_blinn1_0.geometry}
-                material={chairMaterial}
-            />
+            <group position={[-0.4, 0, -0.95]}>
+                <mesh
+                    geometry={nodes.chair_body_blinn1_0.geometry}
+                    material={chairMaterial}
+                />
+                <mesh
+                    geometry={nodes.pillows_blinn1_0.geometry}
+                    material={pillowMaterial}
+                />
+                <mesh
+                    geometry={nodes.polySurface53_blinn1_0.geometry}
+                    material={chairMaterial}
+                />
+            </group>
             <mesh geometry={nodes.comp_blinn1_0.geometry} material={compMaterial} />
             <mesh
                 ref={screensRef}
@@ -77,10 +87,24 @@ export function Room(props: ThreeElements["group"]) {
                 geometry={nodes.keyboard_blinn1_0.geometry}
                 material={materials.blinn1}
             />
-            <mesh
-                geometry={nodes.kovrik_blinn1_0.geometry}
-                material={materials.blinn1}
-            />
+            <group position={[-1, 0, 0]}>
+                <mesh
+                    geometry={nodes.kovrik_blinn1_0.geometry}
+                    material={materials.blinn1}
+                />
+                <mesh
+                    geometry={nodes.miuse_blinn1_0.geometry}
+                    material={materials.blinn1}
+                />
+                <mesh
+                    geometry={nodes.pCylinder5_blinn1_0.geometry}
+                    material={materials.blinn1}
+                />
+                <mesh
+                    geometry={nodes.stylus_blinn1_0.geometry}
+                    material={materials.blinn1}
+                />
+            </group>
             <mesh
                 geometry={nodes.lamp_bl_blinn1_0.geometry}
                 material={materials.blinn1}
@@ -90,27 +114,11 @@ export function Room(props: ThreeElements["group"]) {
                 material={materials.blinn1}
             />
             <mesh
-                geometry={nodes.miuse_blinn1_0.geometry}
-                material={materials.blinn1}
-            />
-            <mesh
                 geometry={nodes.monitor2_blinn1_0.geometry}
                 material={materials.blinn1}
             />
             <mesh
                 geometry={nodes.monitor3_blinn1_0.geometry}
-                material={materials.blinn1}
-            />
-            <mesh
-                geometry={nodes.pCylinder5_blinn1_0.geometry}
-                material={materials.blinn1}
-            />
-            <mesh
-                geometry={nodes.pillows_blinn1_0.geometry}
-                material={pillowMaterial}
-            />
-            <mesh
-                geometry={nodes.polySurface53_blinn1_0.geometry}
                 material={materials.blinn1}
             />
             <mesh
@@ -133,10 +141,6 @@ export function Room(props: ThreeElements["group"]) {
                 geometry={nodes.red_vac_blinn1_0.geometry}
                 material={materials.blinn1}
             />
-            <mesh
-                geometry={nodes.stylus_blinn1_0.geometry}
-                material={materials.blinn1}
-            />
             <mesh geometry={nodes.table_blinn1_0.geometry} material={tableMaterial} />
             <mesh
                 geometry={nodes.tablet_blinn1_0.geometry}
@@ -156,10 +160,6 @@ export function Room(props: ThreeElements["group"]) {
             />
             <mesh
                 geometry={nodes.vacuumgrey_blinn1_0.geometry}
-                material={materials.blinn1}
-            />
-            <mesh
-                geometry={nodes.vires_blinn1_0.geometry}
                 material={materials.blinn1}
             />
             <mesh

@@ -189,11 +189,11 @@ section {
             @apply flex md:flex-row flex-col xl:flex-col gap-10 xl:w-[40%];
 
             .image-wrapper {
-                @apply xl:h-[37vh] md:h-52 lg:h-72 h-64 relative rounded-xl xl:px-5 2xl:px-12 py-0;
+                @apply xl:h-[37vh] md:h-52 lg:h-72 h-64 relative rounded-xl overflow-hidden;
             }
 
             img {
-                @apply w-full h-full object-contain rounded-xl;
+                @apply w-full h-full object-cover rounded-xl;
             }
 
             h2 {
@@ -242,24 +242,16 @@ section {
         @apply absolute top-0 xl:left-[35.5vw] md:left-10 left-5 h-full flex justify-center;
     }
 
-    .timeline {
-        @apply absolute z-30 h-[110%] -top-10 w-14 md:w-28 bg-black;
-    }
-
     .timeline-logo {
         @apply md:size-20 size-10 flex-none rounded-full flex justify-center items-center md:-translate-y-7 border border-black-50 bg-black-100;
     }
 
     .exp-card-wrapper {
-        @apply flex flex-col-reverse xl:flex-row xl:gap-20 gap-10 justify-between;
+        @apply relative flex flex-col-reverse xl:flex-row xl:gap-20 gap-10 justify-between;
     }
 
     .gradient-edge {
         @apply w-36 h-full absolute bottom-0 z-20;
-    }
-
-    .tech-card-animated-bg {
-        @apply absolute left-0 bottom-[-100%] w-full h-full bg-[#2D3240] group-hover:bottom-0 transition-all duration-700;
     }
 
     .tech-card-content {

@@ -9,8 +9,8 @@ const ShowcaseSection = () => {
 
     const sectionRef = useRef<HTMLElement>(null);
     const project1Ref = useRef<HTMLDivElement>(null);
-    const project2Ref = useRef<HTMLDivElement>(null);
-    const project3Ref = useRef<HTMLDivElement>(null);
+    const project2Ref = useRef<HTMLAnchorElement>(null);
+    const project3Ref = useRef<HTMLAnchorElement>(null);
 
     useGSAP(() => {
         const projects = [project1Ref.current, project2Ref.current, project3Ref.current];
@@ -50,15 +50,12 @@ const ShowcaseSection = () => {
                     {/* LEFT */}
                     <div className="first-project-wrapper" ref={project1Ref}>
                         <div className="image-wrapper">
-                            <img src="/images/project1.png" alt="Ryde" />
+                            <img src="/images/erp-system.png" alt="Bissinger OS — Enterprise Resource Planning Platform" />
                         </div>
                         <div className="text-content">
-                            <h2>On-Demand Rides Made Simple with a Powerful, User-Friendly
-                            App called Ryde
-                            </h2>
+                            <h2>Enterprise Resource Planning Platform</h2>
                             <p className="text-white-50 md:text-xl">
-                                An app built with React Native, Expo & TailwindCSS for a
-                                fast, user-friendly experience.
+                                A custom-built ERP platform designed to digitize business operations, automate workflows and centralize business data.
                             </p>
                         </div>
                     </div>
@@ -67,25 +64,25 @@ const ShowcaseSection = () => {
                     {/* RIGHT */}
                     <div className="project-list-wrapper overflow-hidden">
 
-                        <div className="project" ref={project2Ref}>
-                            <div className="image-wrapper bg-[#ffefdb]">
+                        <a className="project block cursor-pointer" ref={project2Ref} href="https://github.com/lorenzo689/World-Atlas" target="_blank" rel="noopener noreferrer">
+                            <div className="image-wrapper">
                                 <img
-                                    src="/images/project2.png"
-                                    alt="Library Management Platform"
+                                    src="/images/interactive-history.jpg"
+                                    alt="Interactive Historical Explorer"
                                 />
                             </div>
-                            <h2>Library Management Platform</h2>
-                        </div>
+                            <h2>Interactive Historical Explorer</h2>
+                        </a>
 
-                        <div className="project" ref={project3Ref}>
-                            <div className="image-wrapper bg-[#ffe7eb]">
+                        <a className="project block cursor-pointer" ref={project3Ref} href="https://github.com/lorenzo689" target="_blank" rel="noopener noreferrer">
+                            <div className="image-wrapper">
                                 <img
-                                    src="/images/project3.png"
-                                    alt="YC Directory"
+                                    src="/images/engineering-lab.jpg"
+                                    alt="Engineering Lab"
                                 />
                             </div>
-                            <h2>YC Directory - A Startup Showcase App</h2>
-                        </div>
+                            <h2>Engineering Lab</h2>
+                        </a>
                     </div>
                 </div>
             </div>

@@ -1,12 +1,11 @@
-import { useRef, type MouseEvent, type ReactNode } from "react";
+import { useRef, type MouseEvent } from "react";
 import { expCards } from "../constants";
 
 type GlowCardProps = {
   card: (typeof expCards)[number];
-  children: ReactNode;
 };
 
-const GlowCard = ({ card, children }: GlowCardProps) => {
+const GlowCard = ({ card }: GlowCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
@@ -34,14 +33,14 @@ const GlowCard = ({ card, children }: GlowCardProps) => {
     >
       <div className="glow" />
       <div className="flex items-center gap-1 mb-5">
-        {Array.from({ length: 5 }, (_, i) => (
-          <img src="/images/star.png" key={i} alt="" className="size-5" />
-        ))}
+        <img src={card.iconPath} alt="" className="size-5" />
       </div>
       <div className="mb-5">
-        <p className="text-white-50 text-lg">{card.review}</p>
+        <p className="text-white-50 text-lg">{card.category}</p>
+        <h3 className="font-semibold text-xl mt-3">{card.organization}</h3>
+        <p className="text-white-50 text-lg mt-3">{card.summary}</p>
+        <p className="text-white-50 mt-3">{card.location}</p>
       </div>
-      {children}
     </div>
   );
 };
