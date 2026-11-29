@@ -1,13 +1,35 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { words } from '../constants'
 import Button from '../components/Button'
-import HeroExperience from "../components/HeroModels/HeroExperience"
 import { useGSAP } from "@gsap/react"
 import gsap from 'gsap'
 import AnimatedCounter from '../components/AnimatedCounter'
 
 gsap.registerPlugin(useGSAP)
 
+const HeroExperience = lazy(() => import('../components/HeroModels/HeroExperience'))
+
 const Hero = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+    const [active, setActive] = useState(true);
+    const [showScene, setShowScene] = useState(false);
+
+    useEffect(() => {
+        if ('requestIdleCallback' in window) {
+            const id = window.requestIdleCallback(() => setShowScene(true), { timeout: 1200 });
+            return () => window.cancelIdleCallback(id);
+        }
+        const id = setTimeout(() => setShowScene(true), 250);
+        return () => clearTimeout(id);
+    }, []);
+
+    useEffect(() => {
+        const section = sectionRef.current;
+        if (!section) return;
+        const observer = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting));
+        observer.observe(section);
+        return () => observer.disconnect();
+    }, []);
 
     useGSAP(() => {
         gsap.fromTo('.hero-text h1',
@@ -26,7 +48,7 @@ const Hero = () => {
     })
 
     return (
-        <section id="hero" className="relative overflow-hidden">
+        <section ref={sectionRef} id="hero" className="relative overflow-hidden">
             <div className="absolute top-0 left-0 z-10">
                 <img src="/images/bg.png" alt="background" />
             </div>
@@ -73,7 +95,9 @@ const Hero = () => {
                 </header>
                 <figure>
                     <div className="hero-3d-layout">
-                        <HeroExperience />
+                        {showScene && <Suspense fallback={null}>
+                            <HeroExperience active={active} />
+                        </Suspense>}
                     </div>
                 </figure>
             </div>

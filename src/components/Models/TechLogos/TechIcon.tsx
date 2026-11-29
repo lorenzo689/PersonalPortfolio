@@ -1,147 +1,80 @@
-﻿import { Float, OrbitControls, useGLTF } from "@react-three/drei";
-import { Canvas } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
-import {
-  Box3,
-  CanvasTexture,
-  CatmullRomCurve3,
-  Mesh,
-  MeshStandardMaterial,
-  SRGBColorSpace,
-  Vector3,
-} from "three";
+import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
 
-type TechModel = {
-  name: string;
-  modelPath?: string;
-  kind?: string;
-  rotation: number[];
+export type SceneKind = "react" | "typescript" | "java" | "three" | "git";
+const scenes: Record<SceneKind, { file: string; color: string; code: string; result: string }> = {
+  react: { file: "App.tsx", color: "#91d5e4", code: "function App() {\n  return (\n    <main>\n      <h1>Hello World</h1>\n    </main>\n  );\n}", result: "Hello World" },
+  typescript: { file: "user.ts", color: "#76b5ec", code: "interface User {\n  id: number;\n  name: string;\n}\nconst user: User = {\n  id: 1,\n  name: 'Lorenzo'\n};", result: "Type check passed" },
+  java: { file: "HelloController.java", color: "#e9a373", code: "@RestController\nclass HelloController {\n  @GetMapping(\"/hello\")\n  String hello() {\n    return \"Hello World\";\n  }\n}", result: "GET /hello → Hello World" },
+  three: { file: "scene.ts", color: "#d3d7dc", code: "const mesh = new THREE.Mesh(\n  geometry,\n  material\n);\nscene.add(mesh);\nmesh.rotation.y += 0.01;", result: "Scene running" },
+  git: { file: "Terminal", color: "#ee8066", code: "$ git add .\n$ git commit -m 'feat: idea'\n[main] 3 files changed\n$ git push origin main", result: "✓ Push successful" },
 };
 
-const LoadedLogo = ({ path, name }: { path: string; name: string }) => {
-  const { scene } = useGLTF(path);
-  const fitted = useMemo(() => {
-    scene.updateMatrixWorld(true);
-    const bounds = new Box3().setFromObject(scene);
-    const size = bounds.getSize(new Vector3());
-    const center = bounds.getCenter(new Vector3());
-    const largestSide = Math.max(size.x, size.y, size.z) || 1;
-    return { center, scale: 2 / largestSide };
-  }, [scene]);
+export default function TechIcon({ kind, active, reducedMotion }: { kind: SceneKind; active: boolean; reducedMotion: boolean }) {
+  const scene = scenes[kind];
+  const drag = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null);
+  const rotation = useRef({ x: -7, y: 12 });
+  const windowRef = useRef<HTMLDivElement>(null);
+  const codeRef = useRef<HTMLElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (name !== "Interactive Developer") return;
-    scene.traverse((child) => {
-      if (child instanceof Mesh && child.name === "Object_5") {
-        child.material = new MeshStandardMaterial({ color: "white" });
-      }
-    });
-  }, [scene, name]);
-
-  return (
-    <group scale={fitted.scale}>
-      <group position={[-fitted.center.x, -fitted.center.y, -fitted.center.z]}>
-        <primitive object={scene} />
-      </group>
-    </group>
-  );
-};
-
-const TypeScriptLogo = () => {
-  const texture = useMemo(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 256;
-    canvas.height = 256;
-    const context = canvas.getContext("2d");
-    if (context) {
-      context.fillStyle = "#3178c6";
-      context.fillRect(0, 0, 256, 256);
-      context.fillStyle = "white";
-      context.font = "bold 132px Arial";
-      context.textAlign = "right";
-      context.textBaseline = "bottom";
-      context.fillText("TS", 232, 238);
+    const code = codeRef.current;
+    const result = resultRef.current;
+    const cursor = cursorRef.current;
+    if (!code || !result || !cursor) return;
+    if (!active || reducedMotion) {
+      code.textContent = scene.code;
+      result.textContent = scene.result;
+      cursor.hidden = true;
+      return;
     }
-    const result = new CanvasTexture(canvas);
-    result.colorSpace = SRGBColorSpace;
-    return result;
-  }, []);
+    let count = 0;
+    code.textContent = "";
+    result.textContent = "";
+    cursor.hidden = false;
+    const draw = () => {
+      count = Math.min(scene.code.length, count + 4);
+      code.textContent = scene.code.slice(0, count);
+      if (count === scene.code.length) {
+        result.textContent = scene.result;
+        cursor.hidden = true;
+        window.clearInterval(timer);
+      }
+    };
+    const timer = window.setInterval(draw, 180);
+    return () => window.clearInterval(timer);
+  }, [active, reducedMotion, scene]);
 
-  useEffect(() => () => texture.dispose(), [texture]);
+  const applyRotation = (x: number, y: number) => {
+    rotation.current = { x: Math.max(-30, Math.min(30, x)), y: Math.max(-45, Math.min(45, y)) };
+    if (windowRef.current) windowRef.current.style.transform = `rotateX(${rotation.current.x}deg) rotateY(${rotation.current.y}deg)`;
+  };
 
-  return (
-    <group scale={1.1} rotation={[0, -0.16, 0]}>
-      <mesh>
-        <boxGeometry args={[1.8, 1.8, 0.28]} />
-        <meshStandardMaterial color="#3178c6" metalness={0.12} roughness={0.42} />
-      </mesh>
-      <mesh position={[0, 0, 0.145]}>
-        <planeGeometry args={[1.79, 1.79]} />
-        <meshBasicMaterial map={texture} />
-      </mesh>
-    </group>
-  );
-};
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    drag.current = { x: event.clientX, y: event.clientY, startX: rotation.current.x, startY: rotation.current.y };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    applyRotation(drag.current.startX - (event.clientY - drag.current.y) * 0.3, drag.current.startY + (event.clientX - drag.current.x) * 0.3);
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const steps: Record<string, [number, number]> = { ArrowLeft: [0, -8], ArrowRight: [0, 8], ArrowUp: [-8, 0], ArrowDown: [8, 0] };
+    const step = steps[event.key];
+    if (!step) return;
+    event.preventDefault();
+    applyRotation(rotation.current.x + step[0], rotation.current.y + step[1]);
+  };
 
-const JavaLogo = () => {
-  const steam = useMemo(
-    () =>
-      [-0.28, 0, 0.28].map((x) =>
-        new CatmullRomCurve3([
-          new Vector3(x, 0.25, 0.05),
-          new Vector3(x + 0.1, 0.48, 0.05),
-          new Vector3(x - 0.08, 0.72, 0.05),
-          new Vector3(x + 0.04, 0.98, 0.05),
-        ]),
-      ),
-    [],
-  );
-
-  return (
-    <group scale={1.18} rotation={[0, -0.22, 0]}>
-      <mesh position={[0, -0.62, 0]}>
-        <cylinderGeometry args={[0.82, 0.82, 0.09, 40]} />
-        <meshStandardMaterial color="#73aed8" metalness={0.25} roughness={0.38} />
-      </mesh>
-      <mesh position={[-0.08, -0.27, 0]}>
-        <cylinderGeometry args={[0.52, 0.42, 0.58, 40]} />
-        <meshStandardMaterial color="#3178a7" metalness={0.18} roughness={0.42} />
-      </mesh>
-      <mesh position={[-0.08, 0.03, 0]}>
-        <torusGeometry args={[0.47, 0.055, 12, 40]} />
-        <meshStandardMaterial color="#a9d5eb" metalness={0.28} roughness={0.35} />
-      </mesh>
-      <mesh position={[0.48, -0.25, 0]}>
-        <torusGeometry args={[0.29, 0.08, 12, 40]} />
-        <meshStandardMaterial color="#5da3d0" metalness={0.22} roughness={0.4} />
-      </mesh>
-      {steam.map((curve, index) => (
-        <mesh key={index}>
-          <tubeGeometry args={[curve, 24, 0.035, 8, false]} />
-          <meshStandardMaterial color="#ed6741" emissive="#a52e20" emissiveIntensity={0.24} />
-        </mesh>
-      ))}
-    </group>
-  );
-};
-
-const TechIcon = ({ model }: { model: TechModel }) => (
-  <Canvas camera={{ position: [0, 0, 4], fov: 45 }}>
-    <ambientLight intensity={1.2} />
-    <directionalLight position={[4, 5, 5]} intensity={2} />
-    <OrbitControls enableZoom={false} enablePan={false} />
-    <Float speed={1.5} rotationIntensity={0.12} floatIntensity={0.2}>
-      <group rotation={model.rotation as [number, number, number]}>
-        {model.kind === "typescript" ? (
-          <TypeScriptLogo />
-        ) : model.kind === "java" ? (
-          <JavaLogo />
-        ) : model.modelPath ? (
-          <LoadedLogo path={model.modelPath} name={model.name} />
-        ) : null}
-      </group>
-    </Float>
-  </Canvas>
-);
-
-export default TechIcon;
+  return <div className="code-scene" tabIndex={0} role="img" aria-label={`${kind} code editor. Drag or use arrow keys to rotate.`}
+    onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => { drag.current = null; }}
+    onPointerCancel={() => { drag.current = null; }} onKeyDown={onKeyDown}>
+    <div ref={windowRef} className="code-scene-window" style={{ transform: "rotateX(-7deg) rotateY(12deg)" }}>
+      <div className="code-scene-title"><span className="code-scene-dots" aria-hidden="true"><i /><i /><i /></span><span>{scene.file}</span></div>
+      <pre style={{ color: scene.color }}><code ref={codeRef}>{scene.code}</code><span ref={cursorRef} className="code-scene-cursor" aria-hidden="true">▍</span></pre>
+      <div ref={resultRef} className="code-scene-result" style={{ color: scene.color }}>{scene.result}</div>
+      {kind === "three" && <div className="code-scene-cube" aria-hidden="true">◇</div>}
+    </div>
+  </div>;
+}

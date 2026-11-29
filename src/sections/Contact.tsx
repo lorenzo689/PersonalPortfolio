@@ -8,7 +8,7 @@ const COOLDOWN_MS = 10_000;
 
 const Contact = () => {
   const lastSentAt = useRef(0);
-  const serviceId = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID;
+  const serviceId = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID || import.meta.env.VITE_APP_EMAILJS_SERVCE_ID;
   const templateId = import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID;
   const publicKey = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY;
 
@@ -41,7 +41,7 @@ const Contact = () => {
     if (!serviceId || !templateId || !publicKey) {
       setSubmissionState("error");
       setSubmissionMessage(
-        "The contact form is temporarily unavailable. Please try again later.",
+        "The contact form is temporarily unavailable. Email me at lorenzo.negri@web.de instead.",
       );
       return;
     }
@@ -126,7 +126,7 @@ const Contact = () => {
         );
       } else if (status === 400 || status === 401 || status === 403) {
         setSubmissionMessage(
-          "The contact form is temporarily unavailable. Please try again later.",
+          "The contact form is temporarily unavailable. Email me at lorenzo.negri@web.de instead.",
         );
       } else if (!navigator.onLine || status === 0) {
         setSubmissionMessage(
@@ -146,7 +146,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="flex flex-center section-padding scroll-mt-28 pb-20 md:pb-40"
+      className="flex flex-center section-padding !mt-10 md:!mt-16 scroll-mt-28 pb-20 md:pb-40"
     >
       <div className="w-full h-full md:px-10 px-5">
         <TitleHeader title="Let's Get in Touch" sub="Contact Me" />
@@ -225,7 +225,7 @@ const Contact = () => {
               disabled={loading}
               className="w-full py-4 bg-white text-black font-semibold rounded-md transition-colors hover:bg-white-50 disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white-50"
             >
-              {loading ? "Sending…" : "Send Message"}
+              {loading ? "Sending..." : "Send Message"}
             </button>
             {submissionMessage && (
               <p
@@ -235,6 +235,12 @@ const Contact = () => {
                 {submissionMessage}
               </p>
             )}
+            <p className="text-sm text-blue-50">
+              Prefer email? <a className="contact-email-link" href="mailto:lorenzo.negri@web.de">lorenzo.negri@web.de</a>
+            </p>
+            <p className="text-sm text-blue-50">
+              Your message is sent through EmailJS. <a className="contact-email-link" href="/privacy.html">Privacy Policy</a>
+            </p>
           </form>
 
           <ContactExperience />

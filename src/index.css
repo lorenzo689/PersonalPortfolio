@@ -1,4 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+@font-face {
+    font-family: "Mona Sans";
+    src: url("/fonts/mona-sans-latin-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Mona Sans";
+    src: url("/fonts/mona-sans-latin-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 200 900;
+    font-display: swap;
+}
 @import "tailwindcss";
 
 :root {
@@ -158,26 +172,22 @@ section {
         @apply w-full mt-20 px-5 md:px-20 py-10 md:py-20 flex items-center justify-center;
 
         .showcaselayout {
-            @apply flex xl:flex-row flex-col gap-10 justify-between;
+            @apply flex xl:flex-row flex-col gap-10 justify-between items-stretch mt-16;
         }
 
         .first-project-wrapper {
-            @apply h-full flex flex-col justify-between xl:w-[60%];
+            @apply flex flex-col xl:w-[60%];
 
             .image-wrapper {
-                @apply xl:h-[70vh] md:h-[50vh] h-96 relative;
+                @apply xl:h-[70vh] md:h-[50vh] h-96 relative overflow-hidden;
 
                 img {
-                    @apply w-full h-full object-cover rounded-xl absolute inset-0;
+                    @apply w-full h-full object-contain absolute inset-0;
                 }
             }
 
             .text-content {
-                @apply space-y-5 mt-5;
-
-                .badges {
-                    @apply flex gap-2 mb-4;
-                }
+                @apply space-y-4 p-6 md:p-8;
 
                 h2 {
                     @apply text-2xl md:text-3xl lg:text-4xl font-bold;
@@ -186,18 +196,47 @@ section {
         }
 
         .project-list-wrapper {
-            @apply flex md:flex-row flex-col xl:flex-col gap-10 xl:w-[40%];
+            @apply flex md:flex-row flex-col xl:flex-col gap-6 xl:w-[40%];
+
+            .project {
+                @apply block min-w-0 flex-1;
+                transition: transform 250ms ease, border-color 250ms ease;
+            }
+
+            .project:hover,
+            .project:focus-visible {
+                transform: translateY(-2px);
+                border-color: #839cb5;
+            }
+
+            .project:focus-visible {
+                outline: 2px solid #d9ecff;
+                outline-offset: 4px;
+            }
 
             .image-wrapper {
-                @apply xl:h-[37vh] md:h-52 lg:h-72 h-64 relative rounded-xl overflow-hidden;
+                @apply xl:h-[29vh] md:h-52 lg:h-72 h-64 relative overflow-hidden;
             }
 
             img {
-                @apply w-full h-full object-cover rounded-xl;
+                @apply w-full h-full object-contain;
+                transition: transform 350ms ease;
             }
 
-            h2 {
-                @apply text-lg md:text-xl lg:text-2xl font-semibold mt-5;
+            .project:hover img {
+                transform: scale(1.025);
+            }
+
+            .project-copy {
+                @apply p-6 md:p-8;
+
+                h2 {
+                    @apply text-xl lg:text-2xl font-semibold;
+                }
+
+                p {
+                    @apply text-base md:text-lg mt-3 leading-relaxed;
+                }
             }
         }
     }
@@ -270,6 +309,24 @@ section {
         @apply flex justify-center items-center w-52 h-60 relative;
     }
 
+    .code-scene { width: 100%; height: 100%; display: grid; place-items: center; perspective: 650px; touch-action: pan-y; cursor: grab; }
+    .code-scene:active { cursor: grabbing; touch-action: none; }
+    .code-scene:focus-visible { outline: 2px solid #9bc4df; outline-offset: 3px; border-radius: 6px; }
+    .code-scene-window { position: relative; width: 96%; height: 72%; overflow: visible; border: 1px solid #354052; border-radius: 5px; background: #0b0e14; box-shadow: 7px 9px 0 #191e27, 15px 18px 24px #0008; transform-style: preserve-3d; transition: transform 120ms ease-out; font: 10px/1.45 Consolas, monospace; }
+    .code-scene-title { height: 24px; padding: 0 7px; display: flex; align-items: center; justify-content: space-between; color: #b7c5d4; background: #1b2029; border-radius: 4px 4px 0 0; font: 9px "Mona Sans", sans-serif; }
+    .code-scene-dots { display: flex; gap: 3px; }
+    .code-scene-dots i { width: 4px; height: 4px; border-radius: 50%; background: #ed6a6a; }
+    .code-scene-dots i:nth-child(2) { background: #e4c063; }
+    .code-scene-dots i:nth-child(3) { background: #70c98c; }
+    .code-scene-window pre { margin: 0; padding: 8px; white-space: pre; overflow: hidden; font: inherit; }
+    .code-scene-cursor { color: #e6effa; animation: code-cursor 1s steps(1) infinite; }
+    .code-scene-cursor[hidden] { display: none; }
+    .code-scene-result { position: absolute; bottom: 0; left: 0; right: 0; height: 23px; padding: 5px 8px; background: #1b2029; font: 8px Consolas, monospace; }
+    .code-scene-cube { position: absolute; right: 8px; bottom: 28px; font: 26px sans-serif; color: #d3d7dc; animation: code-cube 4s linear 1 both; }
+    @keyframes code-cursor { 50% { opacity: 0; } }
+    @keyframes code-cube { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .code-scene-cursor, .code-scene-cube { animation: none; } .code-scene-window { transition: none; } }
+
     form {
         label {
             @apply block text-white-50 mb-2;
@@ -287,6 +344,10 @@ section {
                 @apply inline-block;
             }
         }
+    }
+
+    form a.contact-email-link {
+        @apply inline w-auto p-0 bg-transparent text-white-50 font-normal underline underline-offset-4 hover:text-white;
     }
 
     .footer {
@@ -413,6 +474,19 @@ section {
     }
 }
 /* marquee end */
+
+@media (prefers-reduced-motion: reduce) {
+    .app-showcase .project-list-wrapper .project,
+    .app-showcase .project-list-wrapper img {
+        transition: none;
+    }
+
+    .app-showcase .project-list-wrapper .project:hover,
+    .app-showcase .project-list-wrapper .project:focus-visible,
+    .app-showcase .project-list-wrapper .project:hover img {
+        transform: none;
+    }
+}
 
 .card {
     --start: 0;

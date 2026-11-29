@@ -1,5 +1,5 @@
 .activity-section {
-  padding-bottom: 5rem;
+  padding-bottom: 2rem;
   scroll-margin-top: 7rem;
 }
 
@@ -124,23 +124,6 @@
   margin-top: 5rem;
 }
 
-.activity-project {
-  display: block;
-  min-height: 14rem;
-  padding: 2rem;
-}
-
-.activity-project-link {
-  transition: transform 250ms ease, border-color 250ms ease;
-}
-
-.activity-project-link:hover,
-.activity-project-link:focus-visible {
-  transform: translateY(-3px);
-  border-color: #839cb5;
-}
-
-.activity-project-link:focus-visible,
 .activity-profile-link:focus-visible {
   outline: 2px solid #d9ecff;
   outline-offset: 4px;
@@ -148,14 +131,14 @@
 
 .activity-interests {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
 }
 
 .activity-interests li {
   border-top: 1px solid #1c1c21;
-  padding: 1.25rem 0;
-  font-size: 1.125rem;
+  padding: 1.5rem 0;
+  line-height: 1.55;
 }
 
 .activity-closing {
@@ -168,16 +151,13 @@
 @media (max-width: 767px) {
   .activity-panel { padding: 1.25rem; }
   .activity-panel-top { flex-direction: column; }
+  .activity-chart { overflow-x: auto; }
+  .activity-months, .activity-weeks { min-width: 780px; }
   .activity-months { font-size: 0.625rem; }
   .activity-months span:nth-child(even) { display: none; }
-  .activity-project { min-height: 0; }
-  .activity-interests { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
-  .activity-interests li { font-size: 1rem; }
+  .activity-interests { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .activity-project-link,
   .activity-profile-link { transition: none; }
-  .activity-project-link:hover,
-  .activity-project-link:focus-visible { transform: none; }
 }

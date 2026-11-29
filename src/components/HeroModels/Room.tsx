@@ -1,17 +1,18 @@
-import { useRef } from "react";
+import type { RefObject } from "react";
 import { useGLTF, useTexture } from "@react-three/drei";
-import { EffectComposer, SelectiveBloom } from "@react-three/postprocessing";
-import { BlendFunction } from "postprocessing";
 import type { ThreeElements } from "@react-three/fiber";
 import * as THREE from "three";
 
-export function Room(props: ThreeElements["group"]) {
+const chairMaterial = new THREE.MeshPhongMaterial({ color: "#000" });
+const pillowMaterial = new THREE.MeshPhongMaterial({ color: "#8338ec" });
+const screenMaterial = new THREE.MeshBasicMaterial({ color: "#b8faff", toneMapped: false });
+
+export function Room({ mouseRef, ...props }: ThreeElements["group"] & { mouseRef: RefObject<THREE.Group | null> }) {
     const gltf = useGLTF("/models/optimized-room.glb")
 
     const nodes = gltf.nodes as Record<string, THREE.Mesh>
     const materials = gltf.materials
 
-    const screensRef = useRef<THREE.Mesh>(null);
     const matcapTexture = useTexture("/images/textures/mat1.png");
 
     const curtainMaterial = new THREE.MeshPhongMaterial({
@@ -34,50 +35,18 @@ export function Room(props: ThreeElements["group"]) {
         color: "#fff",
     });
 
-    const pillowMaterial = new THREE.MeshPhongMaterial({
-        color: "#8338ec",
-    });
-
-    const chairMaterial = new THREE.MeshPhongMaterial({
-        color: "#000",
-    });
-
     return (
         <group {...props} dispose={null}>
-            <EffectComposer>
-                <SelectiveBloom
-                    selection={screensRef}
-                    intensity={1.5} // Strength of the bloom
-                    luminanceThreshold={0.2} // Minimum luminance needed
-                    luminanceSmoothing={0.9} // Smooth transition
-                    blendFunction={BlendFunction.ADD} // How it blends
-                />
-            </EffectComposer>
             <mesh
                 geometry={nodes._________6_blinn1_0.geometry}
                 material={curtainMaterial}
             />
             <mesh geometry={nodes.body1_blinn1_0.geometry} material={bodyMaterial} />
             <mesh geometry={nodes.cabin_blinn1_0.geometry} material={tableMaterial} />
-            <group position={[-0.4, 0, -0.95]}>
-                <mesh
-                    geometry={nodes.chair_body_blinn1_0.geometry}
-                    material={chairMaterial}
-                />
-                <mesh
-                    geometry={nodes.pillows_blinn1_0.geometry}
-                    material={pillowMaterial}
-                />
-                <mesh
-                    geometry={nodes.polySurface53_blinn1_0.geometry}
-                    material={chairMaterial}
-                />
-            </group>
             <mesh geometry={nodes.comp_blinn1_0.geometry} material={compMaterial} />
             <mesh
-                ref={screensRef}
                 geometry={nodes.emis_lambert1_0.geometry}
-                material={materials.lambert1}
+                material={screenMaterial}
             />
             <mesh
                 geometry={nodes.handls_blinn1_0.geometry}
@@ -87,23 +56,19 @@ export function Room(props: ThreeElements["group"]) {
                 geometry={nodes.keyboard_blinn1_0.geometry}
                 material={materials.blinn1}
             />
-            <group position={[-1, 0, 0]}>
+            <group position={[-1.35, 0, 0.35]}>
                 <mesh
                     geometry={nodes.kovrik_blinn1_0.geometry}
-                    material={materials.blinn1}
-                />
-                <mesh
-                    geometry={nodes.miuse_blinn1_0.geometry}
-                    material={materials.blinn1}
-                />
-                <mesh
-                    geometry={nodes.pCylinder5_blinn1_0.geometry}
                     material={materials.blinn1}
                 />
                 <mesh
                     geometry={nodes.stylus_blinn1_0.geometry}
                     material={materials.blinn1}
                 />
+            </group>
+            <group ref={mouseRef} position={[-1.35, 0, 0.35]}>
+                <mesh geometry={nodes.miuse_blinn1_0.geometry} material={materials.blinn1} />
+                <mesh geometry={nodes.pCylinder5_blinn1_0.geometry} material={materials.blinn1} />
             </group>
             <mesh
                 geometry={nodes.lamp_bl_blinn1_0.geometry}
@@ -170,6 +135,17 @@ export function Room(props: ThreeElements["group"]) {
                 geometry={nodes.window4_phong1_0.geometry}
                 material={materials.phong1}
             />
+        </group>
+    );
+}
+
+export function Chair() {
+    const { nodes } = useGLTF("/models/optimized-room.glb") as unknown as { nodes: Record<string, THREE.Mesh> };
+    return (
+        <group position={[0, 0, 0]} rotation={[0, -Math.PI + 0.99, 0]}>
+            <mesh geometry={nodes.chair_body_blinn1_0.geometry} material={chairMaterial} />
+            <mesh geometry={nodes.pillows_blinn1_0.geometry} material={pillowMaterial} />
+            <mesh geometry={nodes.polySurface53_blinn1_0.geometry} material={chairMaterial} />
         </group>
     );
 }

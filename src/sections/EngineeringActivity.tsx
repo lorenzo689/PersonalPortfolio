@@ -9,34 +9,11 @@ import "./EngineeringActivity.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const githubUrl = "https://github.com/lorenzo689";
-const projects = [
-  {
-    title: "Interactive History",
-    description:
-      "An interactive 3D atlas for exploring historical borders, geopolitical changes and geographical data.",
-    href: "https://github.com/lorenzo689/World-Atlas",
-  },
-  {
-    title: "Enterprise Software",
-    description:
-      "Developing custom business software to digitize internal processes, automate workflows and centralize business operations.",
-  },
-  {
-    title: "Engineering Lab",
-    description:
-      "Personal programming projects and technical experiments exploring software engineering and computer science fundamentals.",
-    href: githubUrl,
-  },
-];
 const interests = [
-  "Java & Spring Boot",
-  "Backend Engineering",
-  "Distributed Systems",
-  "Operating Systems",
-  "Computer Networking",
-  "Software Security",
-  "Data Structures & Algorithms",
-  "Software Architecture",
+  { title: "Backend Engineering", description: "Designing reliable APIs, data flows and business logic." },
+  { title: "Distributed Systems", description: "Understanding messaging, coordination and failure between services." },
+  { title: "Software Security", description: "Studying authentication, threat models and safer defaults." },
+  { title: "Computer Networking", description: "Looking deeper into protocols and how systems communicate." },
 ];
 
 type Day = { date: string; count: number; level: number };
@@ -110,7 +87,7 @@ const EngineeringActivity = () => {
         <div className="activity-reveal">
           <TitleHeader title="Always Building Something." sub="Beyond the Portfolio" />
           <p className="activity-intro text-blue-50 text-center mx-auto">
-            A look into my development activity, ongoing projects and the technologies I&apos;m currently exploring.
+            A record of my development activity and the engineering questions I explore beyond the projects above.
           </p>
         </div>
 
@@ -129,13 +106,10 @@ const EngineeringActivity = () => {
                 </p>
               )}
             </div>
-            <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="activity-profile-link">
-              GitHub profile <span aria-hidden="true">↗</span>
-            </a>
           </div>
 
           {activity.available && (
-            <div className="activity-chart" aria-label="GitHub contributions over the last 12 months">
+            <div className="activity-chart" role="region" aria-label="GitHub contributions over the last 12 months" tabIndex={0}>
               <div className="activity-months" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}>
                 {months.map(({ label, week }, index) => (
                   <span key={`${label}-${index}`} style={{ gridColumn: week + 1 }}>{label}</span>
@@ -170,31 +144,20 @@ const EngineeringActivity = () => {
                   </div>
                 ))}
               </div>
-              <p className="activity-chart-note text-blue-50">Each square represents one day. Use arrow keys to explore.</p>
+              <p className="activity-chart-note text-blue-50">Each square represents one day. Scroll or use arrow keys to explore.</p>
             </div>
           )}
         </div>
 
         <div className="activity-reveal activity-group">
-          <h3 className="text-white text-3xl font-semibold">Currently Building</h3>
-          <div className="grid-3-cols mt-8">
-            {projects.map(({ title, description, href }) => {
-              const content = <><h4 className="text-white text-2xl font-semibold">{title}</h4><p className="text-white-50 text-lg mt-4">{description}</p></>;
-              return href ? (
-                <a key={title} href={href} target="_blank" rel="noopener noreferrer" className="card-border rounded-xl activity-project activity-project-link">
-                  {content}
-                </a>
-              ) : (
-                <article key={title} className="card-border rounded-xl activity-project">{content}</article>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="activity-reveal activity-group">
           <h3 className="text-white text-3xl font-semibold">Currently Exploring</h3>
           <ul className="activity-interests mt-8">
-            {interests.map((interest) => <li key={interest} className="text-white-50">{interest}</li>)}
+            {interests.map(({ title, description }) => (
+              <li key={title}>
+                <h4 className="text-white text-xl font-semibold">{title}</h4>
+                <p className="text-white-50 mt-2">{description}</p>
+              </li>
+            ))}
           </ul>
         </div>
 
